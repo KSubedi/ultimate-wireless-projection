@@ -101,7 +101,9 @@ Only a car's **newest firmware** is supported for its region (currently 260507 i
    (`tools/port.py --help`).
 3. Mock-test it with the owner's `share/` folder.
 4. Add it to `docs/data/compat.json` with status `testing`, and move it to `supported` once an owner confirms
-   it on a real car.
+   it on a real car. Whenever you change the car table or patch manifests, regenerate the compatibility
+   data with `python3 tools/compat-built.py`, verify it with `python3 tools/compat-built.py --check`, and
+   commit the generated data with the port.
 
 Cars without a patch set already get **basic mode** (wireless Android Auto only).
 
@@ -131,13 +133,14 @@ These keep cars safe and the project legal:
 
 ## Releases
 
-CI (`.github/workflows/ci.yml`) builds and tests every push and pull request; its downloads are temporary.
-A **release** is the permanent, public download users install from. To make one, tag a commit on `main`:
+The release workflow runs the full CI suite, including the compatibility check. A standard release
+tag on `main` must match `package-version` in `packages/wireless-carplay-aa/NEMESIS.data`.
+For example, when that version is `1.3.0`, the standard tag is `v1.3.0`.
 
-```sh
-git tag -a v1.2.0 -m "v1.2.0" && git push origin v1.2.0
-```
+Standard package betas may use `v<package-version>-beta.<number>` on another branch. For a CarPlay
+AR beta, use the `VERSION` in `tools/build-carplay-ar-installer.py` and include the tested snapshot
+under `releases/carplay-ar/<version>/` in the tagged commit. The release workflow validates that
+snapshot before packaging it.
 
-`.github/workflows/release.yml` then runs all of CI and, only if everything passes, publishes a GitHub
-Release with the package, the four Leafia kit sizes and `SHA256SUMS`, built from exactly that commit (the package's
-build stamp names the version). Tags not on `main` are refused.
+After all checks pass, a standard release includes the installable package, the four Leafia kit
+sizes, and `SHA256SUMS` built from the tagged commit.
