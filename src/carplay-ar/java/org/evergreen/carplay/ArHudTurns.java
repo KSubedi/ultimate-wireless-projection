@@ -160,6 +160,20 @@ public final class ArHudTurns {
         }
     }
 
+    /** Right-hand traffic roundabout fallback for the raw maneuvers observed in issue #6. */
+    static int recoverRoundaboutIcon(ArHudSample sample) {
+        if (!sample.guiding || sample.state != 1 || sample.drivingSide != 0 || sample.junction != 1) return 0;
+        if (sample.type == 19) return 102; // Roundabout U-turn.
+        if (sample.type < 28 || sample.type > 30) return 0;
+        int angle = sample.angle;
+        if (angle > 90 && angle <= 135) return 100;
+        if (angle > 45 && angle <= 90) return 99;
+        if (angle > 0 && angle <= 45) return 97;
+        if (angle < 0 && angle >= -45) return 107;
+        if (angle < -45 && angle >= -90) return 105;
+        return 0;
+    }
+
     private static int turnAngle(int exit, boolean present, boolean right) {
         int plain = right ? 90 : 270;
         if (!present) return plain;
