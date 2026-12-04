@@ -453,9 +453,43 @@ public final class ArHudRuntimeTest {
         } finally {file.delete();ArHudTuning.path=null;ArHudTuning.reload();}
     }
 
+    private static void roundabouts() {
+        // Apple Maps samples from the issue #6 drive, with the OEM icon missing.
+        int[][] cases = {{19, 0, 102, 180}, {28, 98, 100, 135}, {29, -8, 107, 315},
+                {29, -2, 107, 315}, {29, 6, 97, 45}, {29, 11, 97, 45},
+                {29, 17, 97, 45}, {30, -81, 105, 270}};
+        Cluster c = new Cluster();
+        Object owner = new Object();
+        long now = 30000;
+        ArHudRuntime.reset();
+        for (int[] example : cases) {
+            ArHudSample s = new ArHudSample(owner, 1, (int) now, example[0], 0, 1,
+                    example[1], 300, now, true);
+            int icon = ArHudRuntime.resolveIcon(0, s, true);
+            check(icon == example[2], "roundabout fallback for " + example[0] + "/" + example[1]);
+            check(ArHudRuntime.resolveIcon(99, s, true) == 99, "OEM roundabout icon takes precedence");
+            check(ArHudRuntime.resolveIcon(0, s, false) == 0, "AR-off behavior");
+            ArHudRuntime.update(c, icon, 0, 0, 300, 0, 0, 0, 0, 0, s, now, true);
+            check(c.type == 32 && c.angle == example[3], "native roundabout guidance");
+            now += 1000;
+        }
+        int[][] unsupported = {{29, 0, 0, 1, 1}, {29, -181, 0, 1, 1}, {29, 11, 1, 1, 1},
+                {29, 11, 0, 0, 1}, {29, 11, 0, 1, 5}, {31, 11, 0, 1, 1}};
+        for (int[] example : unsupported) {
+            ArHudSample s = new ArHudSample(owner, 1, 1, example[0], example[2], example[3],
+                    example[1], 300, now, true, example[4], -1, -1);
+            check(ArHudRuntime.resolveIcon(0, s, true) == 0, "unsupported roundabout stays unmapped");
+        }
+        ArHudSample far = new ArHudSample(owner, 1, 2, 28, 0, 1, 98, 900, now, true);
+        int icon = ArHudRuntime.resolveIcon(0, far, true);
+        ArHudRuntime.update(c, icon, 0, 0, 900, 0, 0, 0, 0, 0, far, now, true);
+        check(c.type == 100, "roundabout outside the AR window keeps its projection icon");
+        ArHudRuntime.reset();
+    }
+
     public static void main(String[] args) throws Exception {
         ArHudDebug.flagPath=null; // Host tests read the trace without the car's flag file.
-        motion();route();runtime();traps();ipc();tuning();glide();deferredClear();selfHeal();lateTick();recovery();deadLink();
+        motion();route();runtime();traps();ipc();tuning();glide();deferredClear();selfHeal();lateTick();recovery();deadLink();roundabouts();
         System.out.println("AR runtime, metadata, interpolation, IPC and OEM frame preservation: "+checks+" checks passed");
     }
 }
