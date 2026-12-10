@@ -14,21 +14,22 @@ crash record). Use the one a maintainer asked for.
    drive in the port makes the head unit try wired Android Auto.
 3. Car on, plug in the drive, tap Yes. Wait for the success message
    (1-2 minutes), then unplug the drive.
-4. The kit writes a LEAFIA folder on the drive:
+4. The kit writes a new numbered folder on the drive each time it runs
+   (LEAFIA-1, LEAFIA-2, ...), so a second capture never overwrites the first:
 
-   LEAFIA/public    Safe to share publicly.
-                    - Checking your car: drop public/LEAFIA-REPORT.txt on
-                      https://zpoon.github.io/gen5w-Evergreen/
-                    - Reporting a problem: zip the public folder and attach
-                      it to your GitHub issue.
+   LEAFIA-<n>/public    Safe to share publicly.
+                        - Checking your car: drop public/LEAFIA-REPORT.txt on
+                          https://zpoon.github.io/gen5w-Evergreen/
+                        - Reporting a problem: zip the public folder and attach
+                          it to your GitHub issue.
 
-   LEAFIA/private   Never post this. Only send it privately, and only when a
-                    maintainer asks for it:
-                    - logs/   Android and kernel logs: can include your
-                              phone's name or Bluetooth address
-                    - stock/  Hyundai/Kia system files, used to port the
-                              package to your car
-                    - keys/   firmware key files
+   LEAFIA-<n>/private   Never post this. Only send it privately, and only when a
+                        maintainer asks for it:
+                        - logs/   Android and kernel logs: can include your
+                                  phone's name or Bluetooth address
+                        - stock/  Hyundai/Kia system files, used to port the
+                                  package to your car
+                        - keys/   firmware key files
 
 Crash records: by default only the latest are collected (up to 300 from the
 day before the newest one, and the newest day's crash dumps). If a

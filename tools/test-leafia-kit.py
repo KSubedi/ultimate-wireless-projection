@@ -71,6 +71,8 @@ class LeafiaKitTest(unittest.TestCase):
         out = self.usb / "UWP-PORT"
         self.assertIn("UWP-PORT/NEXT-STEPS.txt", r.stdout)
         self.assertFalse((self.usb / "LEAFIA").exists())
+        self.assertEqual([], [p.name for p in self.usb.glob("LEAFIA-[0-9]*")],
+                         "the porting kit writes no numbered folder")
         report = (out / "attach-to-issue/LEAFIA-REPORT.txt").read_text()
         self.assertIn("prop ro.build.product=CVEV.USA.0000.V015.012.260507", report)
         self.assertTrue((out / "attach-to-issue/summary.txt").is_file())
@@ -92,12 +94,21 @@ class LeafiaKitTest(unittest.TestCase):
     def test_standard_level_unchanged(self):
         r = self.run_kit("standard")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        out = self.usb / "LEAFIA"
+        out = self.usb / "LEAFIA-1"
         self.assertTrue((out / "public/LEAFIA-REPORT.txt").is_file())
         self.assertTrue((out / "private/keys/image.dat").is_file())
         self.assertTrue((out / "private/logs").is_dir())
         self.assertFalse((out / "private/stock").exists())
         self.assertFalse((self.usb / "UWP-PORT").exists())
+
+    @unittest.skipUnless("mksh" in SH, "the standard level uses mksh syntax (set -A); run with KIT_SH=mksh")
+    def test_a_second_run_keeps_the_first_capture(self):
+        self.run_kit("standard")
+        first = (self.usb / "LEAFIA-1/public/LEAFIA-REPORT.txt").read_bytes()
+        r = self.run_kit("standard")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue((self.usb / "LEAFIA-2/public/LEAFIA-REPORT.txt").is_file())
+        self.assertEqual((self.usb / "LEAFIA-1/public/LEAFIA-REPORT.txt").read_bytes(), first)
 
 
 if __name__ == "__main__":
