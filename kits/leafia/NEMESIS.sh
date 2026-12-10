@@ -10,7 +10,8 @@
 #   full      + every crash record (as does an empty ALL-CRASHES file)
 #   porting   public/ + private/stock only, written as UWP-PORT/ (the
 #             Ultimate Wireless Projection porting kit): no logs, no key files
-# Writes LEAFIA/ on this USB drive:
+# Writes a new LEAFIA-<n>/ folder on this USB drive each run (a second run never
+# overwrites the first):
 #
 #   public/          safe to post on a GitHub issue
 #     LEAFIA-REPORT.txt  firmware ids, checksums, patch checks (drop it on the
@@ -36,7 +37,11 @@ KIT=$(pwd)
 LEVEL=standard
 [ -f "$KIT/LEAFIA-LEVEL" ] && read -r LEVEL < "$KIT/LEAFIA-LEVEL"
 case "$LEVEL" in quick|standard|port|full|porting) ;; *) LEVEL=standard ;; esac
-OUT=$KIT/LEAFIA
+# Each run writes its own folder (LEAFIA-1, LEAFIA-2, ...) so a second capture on the
+# same drive cannot overwrite the first.
+_run=1
+while [ -d "$KIT/LEAFIA-$_run" ]; do _run=$((_run + 1)); done
+OUT=$KIT/LEAFIA-$_run
 PUB=$OUT/public
 PRIV=$OUT/private
 if [ $LEVEL = porting ]; then
