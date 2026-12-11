@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "profile_id": "kia.ev6.us.77kwh",
-  "profile_version": 2,
+  "profile_version": 3,
   "vehicle": {
     "manufacturer": "Kia",
     "model": "EV6",
@@ -41,16 +41,16 @@
       ],
       "vehicle_charge_axis_w": [
         230000,
-        235000,
         228000,
-        135000,
-        135000,
-        70000,
-        48500,
-        33500,
-        25500,
-        17000,
-        12000
+        190000,
+        188000,
+        158000,
+        156000,
+        122000,
+        80000,
+        50000,
+        25000,
+        15000
       ],
       "energy_w_per_h": [
         0,
@@ -83,24 +83,24 @@
     "vehicle_parameters": {
       "vehicle_auxiliary_power_w": 400.0,
       "vehicle_consumption_values_wh_per_m": [
-        0.2254000186920166,
-        0.18230000734329224,
-        0.19320000410079957,
-        0.21390001773834227,
-        0.1721000075340271,
-        0.1721000075340271,
-        0.18310000896453857,
-        0.2052000045776367,
-        0.2266000032424927,
-        0.25840001106262206
+        0.184,
+        0.148,
+        0.157,
+        0.188,
+        0.172,
+        0.182,
+        0.187,
+        0.212,
+        0.243,
+        0.2584
       ],
       "vehicle_altitude_gain_consumption_wh_per_m": 6.42,
       "vehicle_altitude_loss_consumption_wh_per_m": 4.33
     }
   },
   "calibration": {
-    "status": "partly calibrated",
-    "copied_from": "hyundai.ioniq5.us.77kwh",
-    "note": "Consumption values are the Ioniq 5's (reported within 1-2% on an EV6 by egmp-carplay-ev-routing). DC power 53-80% is 135 kW, from a 2022 EV6's DC stops (egmp-aa-ev-hmg-api 0.8.0, issue #13)."
+    "status": "fitted",
+    "fitted_from": "2022 EV6 AWD (GEN1), 27,364 mi, SoH 100 %, zero cell-voltage deviation at full charge",
+    "note": "Consumption values are drivetrain-only, fitted from ~4,900 km of this car's own logs (181 stretches), 18 months of Kia portal trip records, and EVKX steady-speed data - the three agree within ~4 %. Climate and accessories are excluded because the contract carries auxiliary power separately. Charge axis corrected against EVKX's optimal curve: the knee is at ~47 %, not 53 %, and 53-80 % holds ~160 kW rather than 135 kW. Remaining soft spots: the 60-90 km/h bands rest on 7-10 samples and are not monotonic, and 130-140 km/h has no data at all, so that value is still the Ioniq 5's."
   }
 }
