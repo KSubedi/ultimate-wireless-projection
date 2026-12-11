@@ -99,8 +99,8 @@
     }
   },
   "calibration": {
-    "status": "fitted",
+    "status": "superseded",
     "fitted_from": "2022 EV6 AWD (GEN1), 27,364 mi, SoH 100 %, zero cell-voltage deviation at full charge",
-    "note": "Consumption values are drivetrain-only, fitted from ~4,900 km of this car's own logs (181 stretches), 18 months of Kia portal trip records, and EVKX steady-speed data - the three agree within ~4 %. Climate and accessories are excluded because the contract carries auxiliary power separately. Charge axis corrected against EVKX's optimal curve: the knee is at ~47 %, not 53 %, and 53-80 % holds ~160 kW rather than 135 kW. Remaining soft spots: the 60-90 km/h bands rest on 7-10 samples and are not monotonic, and 130-140 km/h has no data at all, so that value is still the Ioniq 5's."
+    "note": "SUPERSEDED by the per-model EPA tables (xwtk/projection.ev-routing, native/ev/tables/gen.py) and kept as the measured-evidence record. The values are TOTAL battery energy - drivetrain plus climate, accessories and battery care - not drivetrain-only, fitted from ~4,900 km of this car's own logs (181 stretches), 18 months of Kia portal trip records, and EVKX steady-speed data - the three agree within ~4 %. Climate and accessories are NOT excluded, which is why these run about 40 Wh/km above the drivetrain-only quantity at city speed; the column to compare against a generated table is Kia Connect's Drivetrain, net of regeneration. Charge axis corrected against EVKX's optimal curve: the knee is at ~47 %, not 53 %, and 53-80 % holds ~160 kW rather than 135 kW. Remaining soft spots: the 60-90 km/h bands rest on 7-10 samples and are not monotonic, and 130-140 km/h has no data at all, so that value is still the Ioniq 5's."
   }
 }
