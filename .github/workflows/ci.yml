@@ -70,7 +70,7 @@ jobs:
           out lpatch  '^(tools/lpatch/|recipes/|tools/mkdelta\.py|tools/mkrecipe\.py)'
           out ev6aac  '^(src/ev6aac/|packages/wireless-carplay-aa/comp/4_audio/files/libev6aac\.so)'
           out kits    '^(kits/|docs/downloads/|recipes/|tools/build-kit\.sh|tools/check-downloads\.sh|tools/lpatch/lpatch$)'
-          out package '^(packages/|patches/|recipes/|tools/build-package\.sh|tools/lpatch/lpatch$|tools/lpatch/lpatch\.c|tools/compat-built\.py|docs/data/compat\.json|tools/test-universal\.sh|tools/mkuniversal\.py)'
+          out package '^(packages/|patches/|recipes/|tools/build-package\.sh|tools/lpatch/lpatch$|tools/lpatch/lpatch\.c|tools/compat-built\.py|docs/data/compat\.json|tools/test-universal\.sh|tools/mkuniversal\.py|tools/patch-iap2-language\.py|tools/test-iap2-language\.py)'
           out ev      '^(ev/|packages/wireless-carplay-aa/(scripts/build\.sh|svc/)|tools/test-ev-select\.sh|tools/test-evlog-offload\.sh|tools/test-wifi-client-warn\.sh|tools/ev-check\.py|tools/test-ev-check\.sh|ev/car-reference)'
 
   build-lpatch:
@@ -180,6 +180,9 @@ jobs:
       - name: Compatibility page knows every installed build
         # docs/data/compat.json "built" must match the patch manifests (tools/compat-built.py)
         run: python3 tools/compat-built.py --check
+
+      - name: iAP2 default-language patcher (synthetic smali)
+        run: python3 tools/test-iap2-language.py
 
       - name: Universal build (made-up apps, sh and mksh)
         run: |
