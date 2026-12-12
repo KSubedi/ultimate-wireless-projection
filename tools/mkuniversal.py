@@ -10,7 +10,7 @@ its framework. The installer uses these for cars that have no patch set of
 their own (scripts/universal.sh).
 
 usage: mkuniversal.py <stock dir> <patch set> [--patches DIR]
-  <stock dir>  the car's stock tree (a port kit's LEAFIA/private/stock/):
+  <stock dir>  the car's stock tree (a port kit's LEAFIA-<n>/private/stock/):
                app/<App>.apk + app/<App>.odex + lib/libautoreceiver_infobank.so
   <patch set>  the set in patches/ the stock files belong to (e.g. neev)
 
