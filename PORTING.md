@@ -82,6 +82,14 @@ From `attach-to-issue/LEAFIA-REPORT.txt`:
 - `api` lines: which cluster calls the firmware offers. Turn-by-turn needs all of them.
 - `prop ro.product.opt.hud.artist` and the owner's answer tell you whether there's an (AR) HUD.
 
+When two owners report the same firmware, compare their public inventories before sharing a patch set:
+
+```sh
+python3 tools/compare-port-reports.py first/LEAFIA-REPORT.txt second/LEAFIA-REPORT.txt
+```
+
+The comparison checks firmware, board, region folder, file and app-code fingerprints, and reported cluster calls. It prints field names for differences and omits fingerprint values. Exit code 0 means the reported inventory matches, 1 means it differs, and 2 means the input is incomplete or invalid. Check installed packages, Wi-Fi settings, physical HUD, and vehicle-specific EV behavior separately. A match is a candidate for one patch set and still needs stock files and a mock install.
+
 ### 2. Port the wireless and turn-by-turn changes
 
 With the owner's `send-privately/stock` folder:
