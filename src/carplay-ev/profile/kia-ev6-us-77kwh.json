@@ -83,24 +83,24 @@
     "vehicle_parameters": {
       "vehicle_auxiliary_power_w": 400.0,
       "vehicle_consumption_values_wh_per_m": [
-        0.184,
-        0.148,
-        0.157,
-        0.188,
-        0.172,
-        0.182,
-        0.187,
-        0.212,
-        0.243,
-        0.2584
+        0.1171,
+        0.1226,
+        0.1264,
+        0.1347,
+        0.1496,
+        0.1612,
+        0.1737,
+        0.1975,
+        0.2233,
+        0.2513
       ],
       "vehicle_altitude_gain_consumption_wh_per_m": 6.42,
       "vehicle_altitude_loss_consumption_wh_per_m": 4.33
     }
   },
   "calibration": {
-    "status": "superseded",
+    "status": "fitted",
     "fitted_from": "2022 EV6 AWD (GEN1), 27,364 mi, SoH 100 %, zero cell-voltage deviation at full charge",
-    "note": "SUPERSEDED by the per-model EPA tables (xwtk/projection.ev-routing, native/ev/tables/gen.py) and kept as the measured-evidence record. The values are TOTAL battery energy - drivetrain plus climate, accessories and battery care - not drivetrain-only, fitted from ~4,900 km of this car's own logs (181 stretches), 18 months of Kia portal trip records, and EVKX steady-speed data - the three agree within ~4 %. Climate and accessories are NOT excluded, which is why these run about 40 Wh/km above the drivetrain-only quantity at city speed; the column to compare against a generated table is Kia Connect's Drivetrain, net of regeneration. Charge axis corrected against EVKX's optimal curve: the knee is at ~47 %, not 53 %, and 53-80 % holds ~160 kW rather than 135 kW. Remaining soft spots: the 60-90 km/h bands rest on 7-10 samples and are not monotonic, and 130-140 km/h has no data at all, so that value is still the Ioniq 5's."
+    "note": "Drivetrain-only, which is what the contract wants: auxiliary power is carried separately in vehicle_auxiliary_power_w and Apple adds it on top, so these values exclude climate and accessories. Anchored on two measured levels from Kia Connect's per-trip Drivetrain column - 128 Wh/km over eight legs at 43-55 km/h, and 163.9 Wh/km over nine legs at 104.6 km/h - applied as two scales (1.09 and 0.87) to the EPA-derived EV6 shape (xwtk/projection.ev-routing, native/ev/tables), using the same 45 -> 110 km/h weighting the ev-routing Calibration uses. The 27 km/h and 120-140 km/h bands are that generated shape rather than measurement; the same shape less the declared 400 W auxiliary agrees with them within 4 %. Charge axis corrected against EVKX's optimal curve: the knee is at ~47 %, not 53 %, and 53-80 % holds ~160 kW rather than 135 kW. Limits: one car, so a table error cannot be separated from this car's trim spread (~11 % across trims); the low anchor is eight legs and the high anchor is a single favourable day, so the high-speed scale may sit nearer 0.95 than 0.87."
   }
 }
