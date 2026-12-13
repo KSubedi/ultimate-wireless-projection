@@ -168,6 +168,7 @@ public final class ArHudRuntime implements Runnable {
             if(!advanced || original!=0)return original;
             int exitSide=s==null?0:exitSide(s,SystemClock.elapsedRealtime());
             int recovered=s==null?0:ArHudTurns.recoverIcon(s.type,s.drivingSide,s.junction,exitSide);
+            if (recovered == 0 && s != null) recovered = ArHudTurns.recoverRoundaboutIcon(s);
             if(ArHudDebug.on())ArHudDebug.event("icon_gate original="+original+" recovered="+recovered+" raw="+(s==null?-1:s.type)+
                     " angle="+(s==null?0:s.angle)+" traffic="+(s==null?-1:s.drivingSide)+" junction="+(s==null?-1:s.junction)+
                     " state="+(s==null?-1:s.state)+" mstate="+(s==null?-1:s.maneuverState)+" angles="+(s==null?-1:s.junctionAngles)+
