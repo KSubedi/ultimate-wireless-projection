@@ -3,7 +3,7 @@
 
 usage: mkmenu.py <stock dir> [--framework DIR] [--patches DIR] [--work DIR]
 
-  <stock dir>  a stock tree (a port kit's LEAFIA/private/stock/) with
+  <stock dir>  a stock tree (a port kit's LEAFIA-<n>/private/stock/) with
                app/HKMC_BtSettings.apk, app/HKMC_BtSettings.odex and
                framework/*.odex from the same firmware (or give --framework)
 

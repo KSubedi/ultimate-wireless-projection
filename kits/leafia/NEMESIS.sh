@@ -10,7 +10,8 @@
 #   full      + every crash record (as does an empty ALL-CRASHES file)
 #   porting   public/ + private/stock only, written as UWP-PORT/ (the
 #             Ultimate Wireless Projection porting kit): no logs, no key files
-# Writes LEAFIA/ on this USB drive:
+# Writes a new LEAFIA-<n>/ folder on this USB drive each run (a second run never
+# overwrites the first):
 #
 #   public/          safe to post on a GitHub issue
 #     LEAFIA-REPORT.txt  firmware ids, checksums, patch checks (drop it on the
@@ -36,21 +37,29 @@ KIT=$(pwd)
 LEVEL=standard
 [ -f "$KIT/LEAFIA-LEVEL" ] && read -r LEVEL < "$KIT/LEAFIA-LEVEL"
 case "$LEVEL" in quick|standard|port|full|porting) ;; *) LEVEL=standard ;; esac
-OUT=$KIT/LEAFIA
-PUB=$OUT/public
-PRIV=$OUT/private
-if [ $LEVEL = porting ]; then
+if [ "$LEVEL" = porting ]; then
     OUT=$KIT/UWP-PORT
+    rm -r "$OUT" 2>/dev/null
     PUB=$OUT/attach-to-issue
     PRIV=$OUT/send-privately
+else
+    # Reserve the output directory before writing any capture files.
+    _run=1
+    while :; do
+        OUT=$KIT/LEAFIA-$_run
+        mkdir "$OUT" 2>/dev/null && break
+        [ -e "$OUT" ] || [ -L "$OUT" ] || exit 1
+        _run=$((_run + 1))
+    done
+    PUB=$OUT/public
+    PRIV=$OUT/private
 fi
 LOGS=$PRIV/logs
 STOCK=$PRIV/stock
 KEYS=$PRIV/keys
-TMP=/data/nemesis/leafia-kit
+TMP=/data/nemesis/leafia-kit.$$
 N=/data/nemesis
 PKG=wireless.carplay.aa
-rm -r "$OUT" 2>/dev/null
 mkdir -p "$PUB/logs" || exit 1
 if [ $LEVEL != quick ] && [ $LEVEL != porting ]; then
     mkdir -p "$LOGS/nemesis-logs" "$LOGS/tombstones" "$LOGS/dropbox" "$KEYS" || exit 1
@@ -179,6 +188,7 @@ done
 rsay "wificlient $(wifi_client)"
 
 rm -f "$LP"
+rmdir "$TMP" 2>/dev/null
 rsay "end"
 
 # ===== public: problem summary
