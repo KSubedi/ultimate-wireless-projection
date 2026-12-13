@@ -110,6 +110,31 @@ class LeafiaKitTest(unittest.TestCase):
         self.assertTrue((self.usb / "LEAFIA-2/public/LEAFIA-REPORT.txt").is_file())
         self.assertEqual((self.usb / "LEAFIA-1/public/LEAFIA-REPORT.txt").read_bytes(), first)
 
+    def test_existing_file_is_preserved(self):
+        existing = self.usb / "LEAFIA-1"
+        existing.write_text("previous data")
+        r = self.run_kit("quick")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(existing.read_text(), "previous data")
+        self.assertTrue((self.usb / "LEAFIA-2/public/LEAFIA-REPORT.txt").is_file())
+
+    def test_hotspot_probe_reads_the_entire_process_list(self):
+        ps = self.bin / "ps"
+        ps.write_text(
+            "#!/bin/sh\n"
+            "printf '1 hostapd\n2 dnsmasq\n'\n"
+            "awk 'BEGIN {for (i=0; i<20000; i++) print i, \"another-process\"}'"
+            ' && echo drained >> "$FAKE/ps-drained"\n'
+        )
+        ps.chmod(0o755)
+        r = self.run_kit("quick")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        summary = (self.usb / "LEAFIA-1/public/summary.txt").read_text()
+        self.assertIn("hostapd running", summary)
+        self.assertIn("dnsmasq running", summary)
+        self.assertEqual((self.fake / "ps-drained").read_text().splitlines(),
+                         ["drained", "drained"])
+
 
 if __name__ == "__main__":
     unittest.main()

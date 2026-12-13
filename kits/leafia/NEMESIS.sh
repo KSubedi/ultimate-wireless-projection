@@ -37,25 +37,29 @@ KIT=$(pwd)
 LEVEL=standard
 [ -f "$KIT/LEAFIA-LEVEL" ] && read -r LEVEL < "$KIT/LEAFIA-LEVEL"
 case "$LEVEL" in quick|standard|port|full|porting) ;; *) LEVEL=standard ;; esac
-# Each run writes its own folder (LEAFIA-1, LEAFIA-2, ...) so a second capture on the
-# same drive cannot overwrite the first.
-_run=1
-while [ -d "$KIT/LEAFIA-$_run" ]; do _run=$((_run + 1)); done
-OUT=$KIT/LEAFIA-$_run
-PUB=$OUT/public
-PRIV=$OUT/private
-if [ $LEVEL = porting ]; then
+if [ "$LEVEL" = porting ]; then
     OUT=$KIT/UWP-PORT
+    rm -r "$OUT" 2>/dev/null
     PUB=$OUT/attach-to-issue
     PRIV=$OUT/send-privately
+else
+    # Reserve the output directory before writing any capture files.
+    _run=1
+    while :; do
+        OUT=$KIT/LEAFIA-$_run
+        mkdir "$OUT" 2>/dev/null && break
+        [ -e "$OUT" ] || [ -L "$OUT" ] || exit 1
+        _run=$((_run + 1))
+    done
+    PUB=$OUT/public
+    PRIV=$OUT/private
 fi
 LOGS=$PRIV/logs
 STOCK=$PRIV/stock
 KEYS=$PRIV/keys
-TMP=/data/nemesis/leafia-kit
+TMP=/data/nemesis/leafia-kit.$$
 N=/data/nemesis
 PKG=wireless.carplay.aa
-rm -r "$OUT" 2>/dev/null
 mkdir -p "$PUB/logs" || exit 1
 if [ $LEVEL != quick ] && [ $LEVEL != porting ]; then
     mkdir -p "$LOGS/nemesis-logs" "$LOGS/tombstones" "$LOGS/dropbox" "$KEYS" || exit 1
@@ -184,6 +188,7 @@ done
 rsay "wificlient $(wifi_client)"
 
 rm -f "$LP"
+rmdir "$TMP" 2>/dev/null
 rsay "end"
 
 # ===== public: problem summary
@@ -289,7 +294,9 @@ df /system /data >> "$SUM" 2>&1
 # when nothing hands out addresses (dnsmasq is started by Android tethering)
 section "hotspot"
 for _p in hostapd dnsmasq; do
-    if ps 2>/dev/null | grep -q "$_p\$"; then say "$_p running"; else say "$_p not running"; fi
+    # grep -q exits at the first match, which kills ps with SIGPIPE, and Android writes a
+    # SYSTEM_TOMBSTONE for it that the next kit run then collects. Read it all instead.
+    if ps 2>/dev/null | grep "$_p\$" >/dev/null; then say "$_p running"; else say "$_p not running"; fi
 done
 say "--- ndc tether status"
 ndc tether status >> "$SUM" 2>&1
