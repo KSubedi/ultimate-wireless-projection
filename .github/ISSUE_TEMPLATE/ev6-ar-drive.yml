@@ -15,6 +15,8 @@ body:
 
         The logs contain no road names, locations, Wi-Fi names, passwords or phone identifiers. They do contain timings, turn distances, speeds and battery data.
         If an install failed, attach the `INSTALL-LOG` folder from the drive instead.
+
+        If you have private files, open the issue first, then follow the [private file submission instructions](https://github.com/KSubedi/ultimate-wireless-projection/blob/main/PORTING.md#send-private-files). Never post private files or private links on GitHub.
   - type: input
     id: version
     attributes:
@@ -47,3 +49,10 @@ body:
     attributes:
       label: Logs
       description: Drag the zipped AR-LOGS folder here.
+  - type: input
+    id: discord-username
+    attributes:
+      label: Discord username (optional)
+      description: If you enter a username, it will be publicly visible on this issue. You can leave this blank.
+    validations:
+      required: false

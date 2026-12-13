@@ -10,7 +10,7 @@ You need [NEMESIS](https://github.com/xwtk/hmg_nemesis) 1.15 or newer on the hea
 2. **Run it.** Park with the car on (in READY for an EV or hybrid) and wait until the head unit has fully started. Plug in the drive and approve the NEMESIS prompt.
 3. **Wait** for "Porting data saved" (1–2 minutes), then unplug the drive.
 4. **File the request.** On a computer, zip the `UWP-PORT/attach-to-issue` folder from the drive and attach it to a [port request](https://github.com/KSubedi/ultimate-wireless-projection/issues/new?template=port-request.yml). The form asks for your car, whether it has a HUD (and whether the HUD settings offer an AR mode), and what you'd like.
-5. **Keep `UWP-PORT/send-privately`.** It holds your car's stock Hyundai/Kia system files, which the build is made from. Don't post them publicly. The maintainer replies on your issue with how to send them privately, or says they aren't needed because your firmware is already known.
+5. **Keep `UWP-PORT/send-privately` off GitHub.** It holds your car's stock Hyundai/Kia system files. Once your issue is open, follow the [private file submission instructions](#send-private-files) if the files are needed. Your public report may be enough if your firmware is already known.
 
 The kit changes nothing on the car. It never collects logs, accounts, paired phone data, Wi-Fi passwords, firmware key files, the vehicle security partition, the VIN or serial numbers.
 
@@ -19,7 +19,15 @@ The kit changes nothing on the car. It never collects logs, accounts, paired pho
 | Folder | Contents | Share |
 |---|---|---|
 | `attach-to-issue/` | `LEAFIA-REPORT.txt`: firmware ids, checksums of the projection apps and libraries, the cluster calls the firmware offers, and feature flags. `summary.txt`: NEMESIS and package state, hotspot state. | Public, on the issue |
-| `send-privately/stock/` | The projection apps (CarPlay, Android Auto, iAP2, navigation, Bluetooth settings), the CarPlay and Android Auto libraries, the framework, feature files and `build.prop` | Privately, when asked |
+| `send-privately/stock/` | The projection apps (CarPlay, Android Auto, iAP2, navigation, Bluetooth settings), the CarPlay and Android Auto libraries, the framework, feature files and `build.prop` | By [private email](#send-private-files), if needed |
+
+### Send private files
+
+1. Open the GitHub issue first. Attach only the public report or logs called for by the form. Never post private files or private links on GitHub.
+2. Email the private files. Use the mailbox `upw-files`. The domain is `wireshock [dot] com`. Replace `[dot]` with a period, join the mailbox and domain with `@`, and remove spaces.
+3. Include the GitHub issue number with its `#` in the email subject. For example, `UWP #123 - port files`.
+
+Model-level firmware key files should only be sent if a maintainer requests them and you consent. For security vulnerabilities, follow the [security reporting instructions](SECURITY.md).
 
 ### What happens next
 

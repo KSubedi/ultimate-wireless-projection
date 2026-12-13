@@ -12,7 +12,9 @@ body:
         3. Car on, plug in the drive, tap **Yes**, and wait for the success message.
         4. Zip `LEAFIA/public` and attach it below.
 
-        **Don't attach `LEAFIA/private`.** It holds logs that can include phone names and Bluetooth addresses, Hyundai/Kia system files and firmware key files; we'll ask for it privately if we need it.
+        **Don't attach `LEAFIA/private`.** It holds logs that can include phone names and Bluetooth addresses, Hyundai/Kia system files and firmware key files.
+
+        If you have private files, open the issue first, then follow the [private file submission instructions](https://github.com/KSubedi/ultimate-wireless-projection/blob/main/PORTING.md#send-private-files). Never post private files or private links on GitHub.
   - type: input
     id: car
     attributes:
@@ -67,3 +69,10 @@ body:
       options:
         - label: I attached only the `public` folder, not `private`.
           required: true
+  - type: input
+    id: discord-username
+    attributes:
+      label: Discord username (optional)
+      description: If you enter a username, it will be publicly visible on this issue. You can leave this blank.
+    validations:
+      required: false

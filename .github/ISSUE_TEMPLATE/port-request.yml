@@ -13,7 +13,9 @@ body:
         3. Wait for **"Porting data saved"**, then unplug the drive.
         4. Zip the `UWP-PORT/attach-to-issue` folder and attach it below. It holds firmware ids, checksums and feature flags only.
 
-        **Don't attach `UWP-PORT/send-privately`.** It holds Hyundai/Kia system files. We'll reply here with how to send it privately, or tell you it isn't needed if your firmware is already known.
+        **Don't attach `UWP-PORT/send-privately`.** It holds Hyundai/Kia system files. If your firmware is already known, those files may be unnecessary.
+
+        If you have private files, open the issue first, then follow the [private file submission instructions](https://github.com/KSubedi/ultimate-wireless-projection/blob/main/PORTING.md#send-private-files). Never post private files or private links on GitHub.
   - type: input
     id: car
     attributes:
@@ -66,3 +68,10 @@ body:
     attributes:
       label: Anything else
       description: Other packages installed (Leafia, Evergreen, HMG-API mods), problems you've seen, questions.
+  - type: input
+    id: discord-username
+    attributes:
+      label: Discord username (optional)
+      description: If you enter a username, it will be publicly visible on this issue. You can leave this blank.
+    validations:
+      required: false

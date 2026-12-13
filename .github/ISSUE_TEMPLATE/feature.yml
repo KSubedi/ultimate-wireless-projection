@@ -7,7 +7,9 @@ body:
       value: |
         Thanks for the idea! Rough ideas are welcome too: you don't need to know how it would work.
 
-        Already asked? Search the [open feature ideas](https://github.com/zpoon/gen5w-Evergreen/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement) first, and add a 👍 to the ones you'd use. That's how we see what people want most.
+        Already asked? Search the [open feature ideas](https://github.com/KSubedi/ultimate-wireless-projection/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement) first, and add a 👍 to the ones you'd use. That's how we see what people want most.
+
+        If you have private files, open the issue first, then follow the [private file submission instructions](https://github.com/KSubedi/ultimate-wireless-projection/blob/main/PORTING.md#send-private-files). Never post private files or private links on GitHub.
   - type: textarea
     id: idea
     attributes:
@@ -49,3 +51,10 @@ body:
     attributes:
       value: |
         Good to know: anything that controls the car itself (climate, charging, doors and so on) only goes through the car's own built-in services, and each one gets its own careful review before it ships. So those ideas are welcome, but take longer.
+  - type: input
+    id: discord-username
+    attributes:
+      label: Discord username (optional)
+      description: If you enter a username, it will be publicly visible on this issue. You can leave this blank.
+    validations:
+      required: false

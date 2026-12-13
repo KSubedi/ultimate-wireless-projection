@@ -36,5 +36,6 @@ Vulnerabilities in NEMESIS itself belong to [xwtk/hmg_nemesis](https://github.co
 
 ## Sensitive data
 
-Never post the kit's `private` folder (logs, stock files, firmware key files), VINs, serial numbers or
-phone details in an issue. Maintainers will ask for them privately when they're needed.
+Never post the kit's `private` folder (logs, stock files, firmware key files), private links, VINs, serial
+numbers or phone details in an issue. For private files related to an existing support issue or port
+request, follow the [private file submission instructions](PORTING.md#send-private-files).

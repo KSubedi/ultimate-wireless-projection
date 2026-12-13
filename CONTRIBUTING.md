@@ -96,7 +96,8 @@ The full walkthrough is in [PORTING.md](PORTING.md).
 Only a car's **newest firmware** is supported for its region (currently 260507 in the US, 260206 in Canada). A report from older firmware gets a request to update the head unit, not a port.
 
 1. The owner runs the porting kit (`UWP-Porting-Kit.zip`), files a port request with its `attach-to-issue`
-   report, and sends its `send-privately` folder privately when asked ([porting guide](PORTING.md)).
+   report, and follows the [private file submission instructions](PORTING.md#send-private-files) if the
+   `send-privately` folder is needed.
 2. `tools/port.py` ports the app changes to it and writes `patches/<car>/` plus its `cars` line
    (`tools/port.py --help`).
 3. Mock-test it with the owner's `share/` folder.
