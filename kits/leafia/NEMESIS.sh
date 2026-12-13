@@ -284,7 +284,9 @@ df /system /data >> "$SUM" 2>&1
 # when nothing hands out addresses (dnsmasq is started by Android tethering)
 section "hotspot"
 for _p in hostapd dnsmasq; do
-    if ps 2>/dev/null | grep -q "$_p\$"; then say "$_p running"; else say "$_p not running"; fi
+    # grep -q exits at the first match, which kills ps with SIGPIPE, and Android writes a
+    # SYSTEM_TOMBSTONE for it that the next kit run then collects. Read it all instead.
+    if ps 2>/dev/null | grep "$_p\$" >/dev/null; then say "$_p running"; else say "$_p not running"; fi
 done
 say "--- ndc tether status"
 ndc tether status >> "$SUM" 2>&1
