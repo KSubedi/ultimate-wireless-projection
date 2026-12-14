@@ -49,9 +49,15 @@ jobs:
           esac
           base=${GITHUB_REF_NAME%-beta.*}
           ar_version=${base#v}
-          if [ -f "releases/carplay-ar/$ar_version/ar-build.json" ]; then
+          snapshot="releases/carplay-ar/$ar_version/ar-build.json"
+          installer_version=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' tools/build-carplay-ar-installer.py)
+          if [ -f "$snapshot" ] || [ "$ar_version" = "$installer_version" ]; then
             [ "${GITHUB_REF_NAME#*-beta.}" != "$GITHUB_REF_NAME" ] || {
               echo "CarPlay AR snapshots are prereleases only"; exit 1; }
+            [ "$ar_version" = "$installer_version" ] || {
+              echo "tag $GITHUB_REF_NAME does not match CarPlay AR installer version $installer_version"; exit 1; }
+            [ -f "$snapshot" ] || {
+              echo "tag $GITHUB_REF_NAME requires a tested CarPlay AR snapshot at $snapshot"; exit 1; }
             echo "ar=true" >> "$GITHUB_OUTPUT"
             echo "ar-version=$ar_version" >> "$GITHUB_OUTPUT"
           fi
@@ -64,13 +70,12 @@ jobs:
             echo "$GITHUB_REF_NAME is not on main; releases are only made from main"; exit 1; }
 
       - name: Tag must match the package version
+        if: steps.kind.outputs.ar != 'true'
+        env:
+          TAG_VERSION: ${{ steps.kind.outputs.version }}
         run: |
-          if [ "${{ steps.kind.outputs.ar }}" = true ]; then
-            v=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' tools/build-carplay-ar-installer.py)
-          else
-            v=$(sed -n 's/^package-version=//p' packages/wireless-carplay-aa/NEMESIS.data | tr -d '"')
-          fi
-          [ "${{ steps.kind.outputs.version }}" = "v$v" ] || {
+          v=$(sed -n 's/^package-version=//p' packages/wireless-carplay-aa/NEMESIS.data | tr -d '"')
+          [ -n "$v" ] && [ "$TAG_VERSION" = "v$v" ] || {
             echo "tag $GITHUB_REF_NAME does not match package-version $v in packages/wireless-carplay-aa/NEMESIS.data"; exit 1; }
 
       - name: Build the package and the kit
